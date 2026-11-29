@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Token mengikuti design.md */
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --surface-2: #f3f3f3;
+  --border: #e6e6e6;
+  --text: #0a0a0a;
+  --text-muted: #6b6b6b;
+  --inverse-bg: #0a0a0a;
+  --inverse-text: #ffffff;
+  --brand: #ff6a00;
+  --brand-hover: #ff8a33;
+  --brand-pressed: #e55a00;
+  --brand-tint: #ffe8d6;
+  --income: #16a34a;
+  --expense: #ef4444;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #141414;
+  --surface-2: #1e1e1e;
+  --border: #262626;
+  --text: #ffffff;
+  --text-muted: #8c8c8c;
+  --inverse-bg: #1e1e1e;
+  --brand-tint: #3d1a00;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--inverse-bg);
+  --color-inverse-ink: var(--inverse-text);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-pressed: var(--brand-pressed);
+  --color-brand-tint: var(--brand-tint);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Animasi */
+@keyframes sheen {
+  0%, 55% { transform: translateX(0) skewX(-12deg); }
+  100% { transform: translateX(400%) skewX(-12deg); }
+}
+.card-sheen { animation: sheen 4.5s cubic-bezier(.4, 0, .2, 1) infinite; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes toast-in { from { transform: translateY(-12px); opacity: 0; } }
+.anim-fade { animation: fade-in .2s ease-out; }
+.anim-sheet { animation: sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
+.anim-toast { animation: toast-in .25s cubic-bezier(.2, .8, .2, 1); }
+
+@keyframes scan { from { top: -4rem; } to { top: 100%; } }
+.scan-line { animation: scan 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
