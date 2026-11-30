@@ -1,0 +1,22 @@
+# Dependencies & build
+node_modules/
+frontend/dist/
+*.log
+
+# Rahasia — JANGAN di-commit
+.env
+.env.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Config web Firebase boleh di-commit (memang publik di browser)
+!frontend/.env.production
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

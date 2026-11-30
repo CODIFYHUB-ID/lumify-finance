@@ -126,7 +126,7 @@ export default function TransactionSheet() {
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-5">
-          {draft && (
+          {draft && (state.source === 'voice' || state.source === 'receipt') && (
             <div className="rounded-2xl bg-brand-tint p-3 text-sm">
               <p className="flex items-center gap-2 font-medium text-brand">
                 <Sparkles size={16} /> Diisi otomatis oleh AI — periksa lalu simpan
