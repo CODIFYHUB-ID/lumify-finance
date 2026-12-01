@@ -26,7 +26,7 @@ export default function BankCard({ account, design, size = 'md', glow = true, an
       onClick={onClick}
       type={onClick ? 'button' : undefined}
       style={{ background: d.bg, color: d.text, boxShadow: glow ? `0 ${sm ? 8 : 22}px ${sm ? 24 : 50}px -${sm ? 8 : 16}px ${d.glow}` : undefined }}
-      className={`relative isolate block aspect-[1.586] w-full overflow-hidden text-left ${sm ? 'rounded-2xl p-2.5' : 'rounded-[24px] p-5'} ${
+      className={`relative isolate block aspect-[1.586] w-full overflow-hidden text-left ${sm ? 'rounded-2xl' : 'rounded-[24px]'} ${
         onClick ? 'transition hover:-translate-y-0.5 active:scale-[0.98]' : ''
       } ${className}`}
     >
@@ -39,12 +39,12 @@ export default function BankCard({ account, design, size = 'md', glow = true, an
       <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/20" />
 
       {sm ? (
-        <span className="relative flex h-full flex-col justify-between">
+        <span className="absolute inset-0 flex flex-col justify-between p-2.5">
           <span className="text-[10px] font-semibold leading-none opacity-90">{account?.bank || d.name}</span>
           <span className="block h-2.5 w-4 rounded-[3px] bg-[linear-gradient(135deg,#F6E27A,#C9A227)]" />
         </span>
       ) : (
-        <span className="relative flex h-full flex-col justify-between">
+        <span className="absolute inset-0 flex flex-col justify-between p-5">
           <span className="flex items-start justify-between">
             <span>
               <span className="block text-base font-semibold leading-tight">{account?.bank || 'Nama Bank'}</span>
