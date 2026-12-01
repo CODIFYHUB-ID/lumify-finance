@@ -76,7 +76,7 @@ export default function ReceiptSheet() {
       }
     >
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={onPick} />
-      <input ref={galleryRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPick} />
+      <input ref={galleryRef} type="file" accept="image/jpeg,image/png" hidden onChange={onPick} />
 
       {preview ? (
         <div className="space-y-3">

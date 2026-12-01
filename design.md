@@ -1,17 +1,17 @@
-﻿# Lumify Finance â€” Design System
+# Lumify Finance — Design System
 
-Aplikasi pencatatan keuangan multi m-banking berbasis PWA. **Mobile-first** (target lebar 360â€“430px), mendukung **light mode** dan **dark mode**.
+Aplikasi pencatatan keuangan multi m-banking berbasis PWA. **Mobile-first** (target lebar 360–430px), mendukung **light mode** dan **dark mode**.
 Referensi visual: dashboard fintech dengan kartu berwarna besar, kartu aksi cepat, daftar transaksi, dan bottom nav bentuk pil.
 
 ---
 
 ## 1. Prinsip
 
-1. **Mobile-first** â€” didesain untuk satu tangan. Elemen utama berada di zona jempol (bagian bawah layar).
-2. **Kartu sebagai identitas** â€” setiap m-banking = satu kartu dengan warna sendiri. Kartu adalah elemen paling menonjol.
-3. **Bersih & lega** â€” banyak ruang kosong, sudut sangat membulat, hierarki lewat ukuran & berat font, bukan garis.
-4. **Orange = aksi** â€” oranye hanya untuk hal yang bisa ditekan / penting. Selebihnya netral hitam-putih.
-5. **Input tercepat** â€” tombol suara & scan struk selalu dalam 1 ketukan.
+1. **Mobile-first** — didesain untuk satu tangan. Elemen utama berada di zona jempol (bagian bawah layar).
+2. **Kartu sebagai identitas** — setiap m-banking = satu kartu dengan warna sendiri. Kartu adalah elemen paling menonjol.
+3. **Bersih & lega** — banyak ruang kosong, sudut sangat membulat, hierarki lewat ukuran & berat font, bukan garis.
+4. **Orange = aksi** — oranye hanya untuk hal yang bisa ditekan / penting. Selebihnya netral hitam-putih.
+5. **Input tercepat** — tombol suara & scan struk selalu dalam 1 ketukan.
 
 ## 2. Warna
 
@@ -49,11 +49,11 @@ Pengguna memilih satu per rekening. Default: oranye `#FF6A00`, hitam `#0A0A0A`, 
 Teks di atas kartu: putih untuk warna gelap, `#0A0A0A` untuk kuning/abu terang.
 
 ### Kategori (ikon + warna tint)
-Makanan, Transport, Belanja, Tagihan, Hiburan, Kesehatan, Pendidikan, Gaji, Transfer, Lainnya â€” masing-masing memakai ikon Lucide di dalam lingkaran `--surface-2`; warna ikon mengikuti `--text`, kecuali di grafik.
+Makanan, Transport, Belanja, Tagihan, Hiburan, Kesehatan, Pendidikan, Gaji, Transfer, Lainnya — masing-masing memakai ikon Lucide di dalam lingkaran `--surface-2`; warna ikon mengikuti `--text`, kecuali di grafik.
 
 ## 3. Tipografi
 
-- **Font:** **Poppins** (Google Fonts), bobot 300â€“700. Fallback: `system-ui, sans-serif`.
+- **Font:** **Poppins** (Google Fonts), bobot 300–700. Fallback: `system-ui, sans-serif`.
 - Angka saldo memakai `font-variant-numeric: tabular-nums`.
 
 | Peran | Ukuran / Bobot | Contoh |
@@ -71,10 +71,10 @@ Format uang: `Rp 1.250.000` (locale `id-ID`, tanpa desimal). Tanggal: `12 Septem
 ## 4. Bentuk, jarak, bayangan
 
 - **Radius:** kartu besar `28px`, panel `24px`, item/tombol `16px`, ikon bulat `9999px`, nav pil `9999px`.
-- **Spacing:** skala 4px (4, 8, 12, 16, 20, 24, 32). Padding halaman `20px`. Jarak antar section `20â€“24px`.
+- **Spacing:** skala 4px (4, 8, 12, 16, 20, 24, 32). Padding halaman `20px`. Jarak antar section `20–24px`.
 - **Bayangan:** hampir tidak ada. Light: `0 1px 2px rgba(0,0,0,.04)`. Dark: tanpa bayangan, pakai selisih surface.
 - **Safe area:** gunakan `env(safe-area-inset-*)`; konten bawah diberi padding setinggi bottom nav + 16px.
-- **Tap target:** minimal `44Ã—44px`.
+- **Tap target:** minimal `44×44px`.
 
 ## 5. Komponen
 
@@ -85,13 +85,13 @@ Tombol menu (lingkaran 44px) kiri; lonceng notifikasi & avatar (lingkaran) kanan
 - Kartu bertumpuk seperti referensi: kartu belakang hanya terlihat bagian atas (nama bank + 4 digit akhir), kartu depan menampilkan **Saldo**, **nama rekening**, dan tanggal update.
 - Radius 28px, warna sesuai pilihan pengguna.
 - Pojok kanan bawah: tombol pil gelap **`+ Tambah Rekening`** yang menyatu dengan bentuk kartu (notch).
-- Ketuk kartu belakang â†’ naik ke depan. Geser horizontal untuk berpindah rekening bila lebih dari 2.
+- Ketuk kartu belakang → naik ke depan. Geser horizontal untuk berpindah rekening bila lebih dari 2.
 
 ### Panel aksi cepat
 Panel putih/`--surface` radius 24px berisi 4 tombol bulat dengan label di bawah: **Catat**, **Suara**, **Scan Struk**, **Lainnya**. Tombol bulat `--surface-2`, ikon garis 1.75px.
 
 ### Daftar transaksi
-Judul section + "Lihat semua" (caption). Tiap baris: ikon kategori bulat, nama + (waktu â€¢ tanggal â€¢ ðŸ“lokasi) caption muted, nominal kanan (merah pengeluaran / hijau pemasukan). Pemisah: tanpa garis, hanya jarak 12px.
+Judul section + "Lihat semua" (caption). Tiap baris: ikon kategori bulat, nama + (waktu • tanggal • 📍lokasi) caption muted, nominal kanan (merah pengeluaran / hijau pemasukan). Pemisah: tanpa garis, hanya jarak 12px.
 
 ### Bottom navigation (pil)
 Pil hitam melayang, radius penuh, margin bawah 16px + safe area. 4 tab: **Beranda, Dompet (rekening), Statistik, Profil**. Tab aktif = pil putih dengan ikon + label; tab tidak aktif = ikon saja di lingkaran abu gelap. Tombol aksi tengah (mic/tambah) berwarna oranye, menonjol di atas nav.
@@ -109,17 +109,17 @@ Latar `--surface-2`, radius 16px, tinggi 52px, tanpa border; fokus: ring 2px `--
 Pil radius penuh; aktif = latar `--brand-500` teks putih, tidak aktif = `--surface-2`.
 
 ### Sheet / Modal
-Bottom sheet radius atas 28px, handle bar 40Ã—4px, overlay `rgba(0,0,0,.5)`.
+Bottom sheet radius atas 28px, handle bar 40×4px, overlay `rgba(0,0,0,.5)`.
 
 ## 6. Halaman MVP
 
-1. **Login** â€” logo Lumify Finance, tombol "Masuk dengan Google" (Firebase Auth).
-2. **Beranda** â€” header, kartu m-banking, aksi cepat, transaksi terbaru.
-3. **Rekening** â€” daftar rekening, tambah rekening (nama bank, warna, saldo awal).
-4. **Tambah Transaksi** â€” mode: manual / suara / scan struk; pilih rekening, kategori otomatis dari AI, lokasi otomatis.
-5. **Riwayat** â€” filter rekening, kategori, rentang tanggal, pencarian; tampil lokasi tiap transaksi; opsi peta.
-6. **Statistik** â€” pengeluaran per kategori & per rekening.
-7. **Profil / Pengaturan** â€” tema (Terang/Gelap/Sistem), izin lokasi & notifikasi, keluar.
+1. **Login** — logo Lumify Finance, tombol "Masuk dengan Google" (Firebase Auth).
+2. **Beranda** — header, kartu m-banking, aksi cepat, transaksi terbaru.
+3. **Rekening** — daftar rekening, tambah rekening (nama bank, warna, saldo awal).
+4. **Tambah Transaksi** — mode: manual / suara / scan struk; pilih rekening, kategori otomatis dari AI, lokasi otomatis.
+5. **Riwayat** — filter rekening, kategori, rentang tanggal, pencarian; tampil lokasi tiap transaksi; opsi peta.
+6. **Statistik** — pengeluaran per kategori & per rekening.
+7. **Profil / Pengaturan** — tema (Terang/Gelap/Sistem), izin lokasi & notifikasi, keluar.
 
 ## 7. Mode terang & gelap
 
@@ -130,22 +130,22 @@ Bottom sheet radius atas 28px, handle bar 40Ã—4px, overlay `rgba(0,0,0,.5)`.
 
 ## 8. Ikon & ilustrasi
 
-- Ikon: **Lucide** (garis, stroke 1.75px, ukuran 20â€“24px).
+- Ikon: **Lucide** (garis, stroke 1.75px, ukuran 20–24px).
 - Logo: wordmark "Lumify" putih/hitam + "Finance" oranye; ikon app: huruf **L** putih di atas latar oranye bulat-persegi.
 - PWA: ikon 192, 512, dan 512 maskable di `frontend/public/icons/`; `theme_color` `#FF6A00`.
 
 ## 9. Gerak & interaksi
 
-- Durasi 150â€“250ms, easing `cubic-bezier(.2,.8,.2,1)`.
+- Durasi 150–250ms, easing `cubic-bezier(.2,.8,.2,1)`.
 - Kartu: transisi naik/turun saat berganti rekening. Daftar: fade-in bertahap.
 - Tombol suara: animasi denyut oranye saat merekam, gelombang audio saat bicara.
 - Hormati `prefers-reduced-motion`.
 
 ## 10. Aksesibilitas
 
-- Kontras teks minimal 4.5:1 (teks putih di atas oranye `#FF6A00` hanya untuk teks â‰¥ 14px tebal; untuk teks kecil gunakan hitam).
+- Kontras teks minimal 4.5:1 (teks putih di atas oranye `#FF6A00` hanya untuk teks ≥ 14px tebal; untuk teks kecil gunakan hitam).
 - Label ARIA di semua tombol ikon; fokus keyboard terlihat.
-- Jangan hanya mengandalkan warna merah/hijau untuk pemasukan/pengeluaran â€” tambahkan tanda `+` / `âˆ’`.
+- Jangan hanya mengandalkan warna merah/hijau untuk pemasukan/pengeluaran — tambahkan tanda `+` / `−`.
 
 ## 11. Rencana arsitektur singkat
 
@@ -153,17 +153,17 @@ Bottom sheet radius atas 28px, handle bar 40Ã—4px, overlay `rgba(0,0,0,.5)`.
 |---|---|
 | Frontend | React (Vite), Tailwind CSS v4, React Router, TanStack Query, Zustand, vite-plugin-pwa |
 | Backend | Express.js (ESM), firebase-admin, zod, multer |
-| Auth | Firebase Auth (Google) â€” token diverifikasi di backend |
+| Auth | Firebase Auth (Google) — token diverifikasi di backend |
 | Database | Cloud Firestore, data dipisah per `users/{uid}` |
 | Foto struk | Tidak disimpan permanen (Storage berbayar): diproses AI lalu dibuang; hanya hasil teks + thumbnail kecil opsional di Firestore |
-| AI | Backend memanggil LLM untuk parse suara/struk â†’ kategori otomatis |
+| AI | Backend memanggil LLM untuk parse suara/struk → kategori otomatis |
 | Lokasi | Geolocation API + reverse geocoding, disimpan di tiap transaksi |
 
 ### Struktur data Firestore (rencana)
 ```
 users/{uid}
-  â”œâ”€ accounts/{accountId}      name, bank, color, initialBalance, balance, createdAt
-  â””â”€ transactions/{txId}       accountId, type(income|expense), amount, category,
+  ├─ accounts/{accountId}      name, bank, color, initialBalance, balance, createdAt
+  └─ transactions/{txId}       accountId, type(income|expense), amount, category,
                                note, source(manual|voice|receipt), receiptThumb?,
                                location{lat,lng,label}, createdAt
 ```

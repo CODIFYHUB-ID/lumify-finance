@@ -43,9 +43,9 @@ const upload = multer({
   storage: multer.memoryStorage(), // foto tidak disimpan — hanya diproses lalu dibuang
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) =>
-    ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)
+    ['image/jpeg', 'image/png'].includes(file.mimetype)
       ? cb(null, true)
-      : cb(new HttpError(400, 'Format gambar harus JPG, PNG, atau WEBP')),
+      : cb(new HttpError(400, 'Format gambar harus JPG atau PNG')),
 })
 
 router.post(

@@ -74,7 +74,8 @@ Pilih salah satu:
 | `FIREBASE_CLIENT_EMAIL` | dari file |
 | `FIREBASE_PRIVATE_KEY` | dari file — satu baris, `\n` tetap ditulis literal |
 | `AI_ENABLED` | `false` |
-| `ANTHROPIC_API_KEY` | dari file (dipakai saat AI dinyalakan) |
+| `NVIDIA_API_KEY` | API key NVIDIA (build.nvidia.com), dipakai saat AI dinyalakan |
+| `NVIDIA_MODEL` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` |
 
 `PORT` tidak perlu diisi — hosting mengisinya otomatis. Variabel dari panel mengalahkan isi file.
 
@@ -91,7 +92,7 @@ Pilih salah satu:
 
 ## Menyalakan AI nanti
 
-1. Isi saldo/kredit API di platform.claude.com.
+1. Buat API key di build.nvidia.com (model Nemotron 3 Nano Omni) dan isi `NVIDIA_API_KEY`.
 2. Backend: `AI_ENABLED=true`.
 3. Frontend: `VITE_AI_ENABLED=true` di `frontend/.env.production`, lalu build ulang & restart.
 
