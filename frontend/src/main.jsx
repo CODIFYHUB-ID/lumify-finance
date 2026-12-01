@@ -5,9 +5,11 @@ import './index.css'
 import App from './App.jsx'
 import { initTheme } from './store/themeStore'
 import { initAuth } from './store/authStore'
+import { initPwaInstall } from './lib/pwa'
 
 initTheme()
 initAuth()
+initPwaInstall()
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } },

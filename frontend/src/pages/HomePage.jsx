@@ -87,7 +87,7 @@ export default function HomePage() {
         <p className="mt-1 text-xs text-muted lg:text-sm">Yuk catat pengeluaranmu.</p>
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-start lg:gap-6">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-6">
         <div className="space-y-5">
           {loadingAcc ? (
             <div className="h-[17.5rem] animate-pulse rounded-[34px] bg-surface" />

@@ -121,8 +121,8 @@ export default function AppShell() {
   return (
     <div className="min-h-dvh">
       <Sidebar />
-      <main className="mx-auto max-w-md px-5 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] lg:ml-64 lg:max-w-none lg:px-10 lg:pb-10 lg:pt-8">
-        <div className="mx-auto lg:max-w-5xl">
+      <main className="mx-auto max-w-md px-5 md:max-w-2xl md:px-8 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] lg:ml-64 lg:max-w-none lg:px-10 lg:pb-10 lg:pt-8">
+        <div className="mx-auto min-w-0 lg:max-w-5xl">
           <Outlet />
         </div>
       </main>

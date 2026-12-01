@@ -78,9 +78,10 @@ export default function HistoryPage() {
       <h1 className="text-[28px] font-semibold lg:text-3xl">Riwayat</h1>
       <p className="mt-1 text-xs text-muted lg:text-sm">Lacak semua transaksi, kapan dan di mana.</p>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[21rem_1fr] lg:items-start">
+      {/* minmax(0,1fr): kolom boleh menyusut agar chip yang bisa digeser & teks panjang tidak melebarkan halaman */}
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start">
         {/* Filter */}
-        <div className="space-y-4 lg:sticky lg:top-8 lg:rounded-3xl lg:bg-surface lg:p-5">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-8 lg:rounded-3xl lg:bg-surface lg:p-5">
           <label className="flex h-12 items-center gap-2 rounded-2xl bg-surface px-4 focus-within:ring-2 focus-within:ring-brand lg:bg-surface-2">
             <Search size={18} className="text-muted" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari catatan, kategori, lokasi…" className="w-full bg-transparent text-sm outline-none" />
@@ -132,7 +133,7 @@ export default function HistoryPage() {
         </div>
 
         {/* Daftar */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {isLoading && [0, 1].map((i) => <div key={i} className="h-40 animate-pulse rounded-3xl bg-surface" />)}
           {!isLoading && !groups.length && (
             <div className="rounded-3xl bg-surface p-10 text-center text-sm text-muted">

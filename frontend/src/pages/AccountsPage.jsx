@@ -31,7 +31,7 @@ export default function AccountsPage() {
 
       {isError && <p className="mt-6 rounded-2xl bg-expense/10 p-4 text-sm text-expense">Gagal memuat rekening. Pastikan backend berjalan.</p>}
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {isLoading &&
           [0, 1].map((i) => <div key={i} className="aspect-[1.586] animate-pulse rounded-[24px] bg-surface" />)}
 

@@ -6,10 +6,12 @@ import HomePage from './pages/HomePage'
 import AccountsPage from './pages/AccountsPage'
 import HistoryPage from './pages/HistoryPage'
 import ProfilePage from './pages/ProfilePage'
+import InstallPrompt from './components/InstallPrompt'
 
 export default function App() {
   return (
     <BrowserRouter>
+      <InstallPrompt />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
