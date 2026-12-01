@@ -5,6 +5,7 @@ import { format, isToday, isYesterday } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
 import { useAccounts, useTransactions } from '../hooks/useData'
 import { Chip, Segmented } from '../components/ui/Field'
+import { DayGroupSkeleton } from '../components/Skeletons'
 import TransactionItem from '../components/TransactionItem'
 import { getCategory } from '../lib/categories'
 import { getDesign } from '../lib/cardDesigns'
@@ -134,7 +135,7 @@ export default function HistoryPage() {
 
         {/* Daftar */}
         <div className="min-w-0 space-y-4">
-          {isLoading && [0, 1].map((i) => <div key={i} className="h-40 animate-pulse rounded-3xl bg-surface" />)}
+          {isLoading && [3, 2].map((rows, i) => <DayGroupSkeleton key={i} rows={rows} />)}
           {!isLoading && !groups.length && (
             <div className="rounded-3xl bg-surface p-10 text-center text-sm text-muted">
               {transactions.length ? 'Tidak ada transaksi yang cocok dengan filter.' : 'Belum ada transaksi.'}

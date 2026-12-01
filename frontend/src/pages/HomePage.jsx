@@ -4,6 +4,7 @@ import { AI_ENABLED } from '../lib/config'
 import { useAuth } from '../store/authStore'
 import { useUI } from '../store/uiStore'
 import { useAccounts, useTransactions } from '../hooks/useData'
+import { SummarySkeleton, TxListSkeleton, WalletSkeleton } from '../components/Skeletons'
 import ThemeToggle from '../components/ThemeToggle'
 import Wallet from '../components/Wallet'
 import TransactionItem from '../components/TransactionItem'
@@ -90,7 +91,7 @@ export default function HomePage() {
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-6">
         <div className="space-y-5">
           {loadingAcc ? (
-            <div className="h-[17.5rem] animate-pulse rounded-[34px] bg-surface" />
+            <WalletSkeleton />
           ) : (
             <Wallet accounts={accounts} onOpen={() => navigate('/accounts')} onAdd={() => openAccountSheet()} />
           )}
@@ -106,11 +107,7 @@ export default function HomePage() {
             </Link>
           </div>
           {loadingTx ? (
-            <div className="mt-4 space-y-3">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-12 animate-pulse rounded-2xl bg-surface-2" />
-              ))}
-            </div>
+            <TxListSkeleton rows={4} />
           ) : transactions.length ? (
             <ul className="mt-3 space-y-1">
               {transactions.slice(0, 8).map((t) => (

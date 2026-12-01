@@ -1,0 +1,28 @@
+/* Skeleton: kilau halus yang menyapu dari kiri ke kanan. Warna mengikuti tema (terang/gelap). */
+.sk {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 8%, transparent), transparent);
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+/* `sk-flat`: blok yang berdiri langsung di atas latar halaman (bukan di dalam kartu) */
+.sk-flat {
+  background: color-mix(in srgb, var(--text) 7%, var(--bg));
+}
+@keyframes sk-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { Pencil, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import BankCard from '../components/BankCard'
+import { CardSkeleton } from '../components/Skeletons'
 import { useAccounts } from '../hooks/useData'
 import { useUI } from '../store/uiStore'
 import { formatRupiah } from '../lib/format'
@@ -33,7 +34,15 @@ export default function AccountsPage() {
 
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {isLoading &&
-          [0, 1].map((i) => <div key={i} className="aspect-[1.586] animate-pulse rounded-[24px] bg-surface" />)}
+          [0, 1].map((i) => (
+            <div key={i}>
+              <CardSkeleton />
+              <div className="mt-3 flex gap-2">
+                <div className="sk h-10 flex-1 rounded-full" style={{ background: 'var(--surface)' }} />
+                <div className="sk size-10 rounded-full" style={{ background: 'var(--surface)' }} />
+              </div>
+            </div>
+          ))}
 
         {accounts.map((a) => (
           <div key={a.id}>
