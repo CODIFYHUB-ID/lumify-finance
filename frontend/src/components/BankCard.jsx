@@ -59,25 +59,31 @@ export default function BankCard({ account, design, size = 'md', glow = true, an
           <span className="block h-2.5 w-4 rounded-[3px] bg-[linear-gradient(135deg,#F6E27A,#C9A227)]" />
         </span>
       ) : (
-        <span className="absolute inset-0 flex flex-col justify-between p-5">
-          <span className="flex items-start justify-between">
-            <span>
-              <span className="block text-base font-semibold leading-tight">{account?.bank || 'Nama Bank'}</span>
-              {account?.name && <span className="block text-xs opacity-75">{account.name}</span>}
-            </span>
+        <>
+          {/*
+            Tanpa flex vertikal: Safari iOS menghitung tinggi baris saldo jadi ~0 sehingga angkanya
+            keluar dari kartu dan terpotong. Tiap bagian ditempel ke tepinya sendiri.
+          */}
+          <div className="absolute inset-x-5 top-5 flex items-start justify-between">
+            <div>
+              <div className="text-base font-semibold leading-tight">{account?.bank || 'Nama Bank'}</div>
+              {account?.name && <div className="text-xs opacity-75">{account.name}</div>}
+            </div>
             <Wifi size={20} className="rotate-90 opacity-80" />
-          </span>
-          <span className="flex items-center gap-3">
+          </div>
+
+          <div className="absolute left-5 top-1/2 -mt-3.5">
             <Chip />
-          </span>
-          <span className="flex items-end justify-between gap-3">
-            <span className="min-w-0">
-              <span className="block text-[11px] opacity-75">Saldo</span>
-              <span className="block truncate text-2xl font-semibold tabular-nums sm:text-[26px]">{formatRupiah(account?.balance ?? 0)}</span>
-            </span>
-            <span className="shrink-0 text-sm tabular-nums opacity-85">•••• {account?.last4 || '0000'}</span>
-          </span>
-        </span>
+          </div>
+
+          <div className="absolute inset-x-5 bottom-5 pr-[4.5rem]">
+            <div className="text-[11px] leading-4 opacity-75">Saldo</div>
+            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-semibold leading-8 tabular-nums sm:text-[26px]">
+              {formatRupiah(account?.balance ?? 0)}
+            </div>
+          </div>
+          <div className="absolute bottom-5 right-5 text-sm leading-8 tabular-nums opacity-85">•••• {account?.last4 || '0000'}</div>
+        </>
       )}
     </div>
   )
