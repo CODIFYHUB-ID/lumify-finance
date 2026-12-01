@@ -82,6 +82,12 @@ if (fs.existsSync(distDir)) {
       },
     }),
   )
+  // iOS/Safari meminta ikon di root; arahkan ke ikon yang sebenarnya
+  app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], (_req, res) => res.redirect(301, '/icons/apple-touch-icon.png'))
+  app.get('/favicon.ico', (_req, res) => res.redirect(301, '/favicon.svg'))
+  // Permintaan file yang tidak ada (robots.txt, sitemap.xml, .well-known/..., dll.) harus 404,
+  // bukan index.html — kalau tidak, crawler & Google menerima HTML dengan status 200.
+  app.get(/\.[a-z0-9]{2,5}$/i, (_req, res) => res.status(404).type('text/plain').send('Not found'))
   // SPA fallback: semua rute non-API dilayani index.html
   app.get(/^(?!\/api\/).*/, (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache')
