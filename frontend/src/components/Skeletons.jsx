@@ -8,8 +8,9 @@ export function Sk({ className = '', flat = false }) {
 /** Kartu rekening: nama bank, chip, saldo, 4 digit. */
 export function CardSkeleton({ className = '' }) {
   return (
-    <div className={`relative aspect-[1.586] w-full overflow-hidden rounded-[24px] bg-surface p-5 ${className}`} role="status" aria-label="Memuat rekening">
-      <div className="flex h-full flex-col justify-between">
+    <div className={`relative w-full overflow-hidden rounded-[24px] bg-surface ${className}`} role="status" aria-label="Memuat rekening">
+      <div className="block w-full" style={{ paddingBottom: '63.05%' }} />
+      <div className="absolute inset-0 flex flex-col justify-between p-5">
         <div className="flex items-start justify-between">
           <div className="space-y-2">
             <Sk className="h-4 w-28 rounded-full" />

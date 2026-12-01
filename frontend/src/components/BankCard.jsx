@@ -19,17 +19,32 @@ function Chip() {
 export default function BankCard({ account, design, size = 'md', glow = true, animated = true, className = '', onClick }) {
   const d = getDesign(design ?? account?.design)
   const sm = size === 'sm'
-  const Tag = onClick ? 'button' : 'div'
+
+  // Safari iOS salah menghitung tinggi isi di dalam <button> ber-aspect-ratio (saldo terpotong).
+  // Maka: pembungkus <div role="button"> + penahan tinggi lewat padding-bottom (rasio 1,586),
+  // dan seluruh isi diletakkan absolut di atasnya.
+  const onKeyDown = onClick
+    ? (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onClick(e)
+        }
+      }
+    : undefined
 
   return (
-    <Tag
+    <div
       onClick={onClick}
-      type={onClick ? 'button' : undefined}
+      onKeyDown={onKeyDown}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
       style={{ background: d.bg, color: d.text, boxShadow: glow ? `0 ${sm ? 8 : 22}px ${sm ? 24 : 50}px -${sm ? 8 : 16}px ${d.glow}` : undefined }}
-      className={`relative isolate block aspect-[1.586] w-full overflow-hidden text-left ${sm ? 'rounded-2xl' : 'rounded-[24px]'} ${
-        onClick ? 'transition hover:-translate-y-0.5 active:scale-[0.98]' : ''
+      className={`relative isolate block w-full cursor-default overflow-hidden text-left ${sm ? 'rounded-2xl' : 'rounded-[24px]'} ${
+        onClick ? 'cursor-pointer transition hover:-translate-y-0.5 active:scale-[0.98]' : ''
       } ${className}`}
     >
+      {/* penahan tinggi kartu: lebar × 0,6305 (= 1 / 1,586) */}
+      <span aria-hidden className="block w-full" style={{ paddingBottom: '63.05%' }} />
       {/* kilau bergerak */}
       <span
         aria-hidden
@@ -64,6 +79,6 @@ export default function BankCard({ account, design, size = 'md', glow = true, an
           </span>
         </span>
       )}
-    </Tag>
+    </div>
   )
 }
