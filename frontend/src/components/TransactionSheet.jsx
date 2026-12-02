@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Loader2, MapPin, MapPinOff, RefreshCw, Sparkles } from 'lucide-react'
+import { Loader2, MapPin, MapPinOff, Pencil, RefreshCw, Sparkles } from 'lucide-react'
 import { formatRupiah } from '../lib/format'
 import { format } from 'date-fns'
 import Sheet from './ui/Sheet'
-import { Chip, Label, MoneyInput, Segmented, inputClass } from './ui/Field'
+import { Chip, Label, Segmented, inputClass } from './ui/Field'
+import AmountPad from './AmountPad'
 import { categories } from '../lib/categories'
 import { getDesign } from '../lib/cardDesigns'
 import { getPosition, reverseGeocode } from '../lib/location'
@@ -28,6 +29,7 @@ export default function TransactionSheet() {
   const [when, setWhen] = useState(nowLocal)
   const [loc, setLoc] = useState({ status: 'idle' }) // idle | loading | ok | error | off
   const [error, setError] = useState('')
+  const [step, setStep] = useState('amount') // 'amount' (papan angka) | 'detail'
 
   const fetchLocation = useCallback(async () => {
     setLoc({ status: 'loading' })
@@ -51,6 +53,7 @@ export default function TransactionSheet() {
     setNote(d?.note || '')
     setWhen(d?.occurredAt && Date.parse(d.occurredAt) <= Date.now() ? format(new Date(d.occurredAt), "yyyy-MM-dd'T'HH:mm") : nowLocal())
     setError('')
+    setStep(d?.amount ? 'detail' : 'amount')
     if (state.accountId || d?.accountId) setAccountId(state.accountId || d.accountId)
     fetchLocation()
   }, [state, fetchLocation])
@@ -94,19 +97,29 @@ export default function TransactionSheet() {
     <Sheet
       open={!!state}
       onClose={close}
-      title="Catat Transaksi"
+      title={step === 'amount' ? 'Catat Transaksi' : 'Detail Transaksi'}
       footer={
         !noAccounts && (
           <div className="space-y-2">
             {error && <p className="rounded-xl bg-expense/10 px-3 py-2 text-center text-sm text-expense">{error}</p>}
-            <button
-              onClick={submit}
-              disabled={create.isPending}
-              className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand font-medium text-white transition hover:bg-brand-hover active:scale-[0.98] disabled:opacity-60"
-            >
-              {create.isPending && <Loader2 size={18} className="animate-spin" />}
-              Simpan
-            </button>
+            {step === 'amount' ? (
+              <button
+                onClick={() => (amount ? (setError(''), setStep('detail')) : setError('Isi nominal transaksi'))}
+                disabled={!amount}
+                className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-hover active:scale-[0.98] disabled:opacity-40 disabled:shadow-none"
+              >
+                Lanjut
+              </button>
+            ) : (
+              <button
+                onClick={submit}
+                disabled={create.isPending}
+                className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-hover active:scale-[0.98] disabled:opacity-60"
+              >
+                {create.isPending && <Loader2 size={18} className="animate-spin" />}
+                Simpan {formatRupiah(amount)}
+              </button>
+            )}
           </div>
         )
       }
@@ -154,11 +167,27 @@ export default function TransactionSheet() {
             ]}
           />
 
-          <MoneyInput big value={amount} onChange={setAmount} autoFocus={!draft} />
+          {step === 'amount' ? (
+            <AmountPad value={amount} onChange={setAmount} tone={type} hint={type === 'income' ? 'Nominal pemasukan' : 'Nominal pengeluaran'} />
+          ) : (
+          <>
+          <button
+            type="button"
+            onClick={() => setStep('amount')}
+            className="flex w-full items-center justify-between rounded-[22px] bg-brand-tint px-4 py-3 text-left"
+          >
+            <span>
+              <span className="block text-xs font-medium text-muted">{type === 'income' ? 'Pemasukan' : 'Pengeluaran'}</span>
+              <span className={`block text-[26px] font-bold tabular-nums tracking-tight ${type === 'income' ? 'text-income' : 'text-ink'}`}>{formatRupiah(amount)}</span>
+            </span>
+            <span className="flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-brand">
+              <Pencil size={13} /> Ubah
+            </span>
+          </button>
 
           <div>
             <Label>Rekening</Label>
-            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
+            <div className="flex flex-wrap gap-2">
               {accounts.map((a) => (
                 <Chip key={a.id} active={a.id === accountId} onClick={() => setAccountId(a.id)}>
                   <span className="size-3 rounded-full ring-1 ring-white/40" style={{ background: getDesign(a.design).bg }} />
@@ -236,6 +265,8 @@ export default function TransactionSheet() {
               )}
             </div>
           </div>
+          </>
+          )}
         </form>
       )}
     </Sheet>

@@ -4,7 +4,7 @@ export const cardDesigns = [
     id: 'ember',
     name: 'Ember',
     text: '#fff',
-    glow: 'rgba(255,106,0,.6)',
+    glow: 'rgba(255,85,0,.6)',
     bg: 'radial-gradient(120% 120% at 100% 0%, #FFB36B 0%, transparent 45%), radial-gradient(90% 90% at 0% 100%, #B83200 0%, transparent 60%), linear-gradient(135deg, #FF7A1A, #FF4D00)',
   },
   {
@@ -33,14 +33,14 @@ export const cardDesigns = [
     name: 'Neon Dusk',
     text: '#fff',
     glow: 'rgba(255,45,149,.5)',
-    bg: 'radial-gradient(60% 90% at 100% 50%, #FF6A00 0%, transparent 60%), radial-gradient(50% 80% at 0% 50%, #FF2D95 0%, transparent 60%), #0A0A0A',
+    bg: 'radial-gradient(60% 90% at 100% 50%, #FF5500 0%, transparent 60%), radial-gradient(50% 80% at 0% 50%, #FF2D95 0%, transparent 60%), #0A0A0A',
   },
   {
     id: 'sunset',
     name: 'Sunset',
     text: '#fff',
     glow: 'rgba(255,45,85,.55)',
-    bg: 'radial-gradient(70% 60% at 20% 0%, rgba(255,255,255,.35), transparent 60%), linear-gradient(135deg, #FF6A00 0%, #FF2D55 55%, #7A1CAC 100%)',
+    bg: 'radial-gradient(70% 60% at 20% 0%, rgba(255,255,255,.35), transparent 60%), linear-gradient(135deg, #FF5500 0%, #FF2D55 55%, #7A1CAC 100%)',
   },
   {
     id: 'violet',

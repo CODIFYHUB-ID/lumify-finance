@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronRight, FileDown, History, Info, Loader2, LogOut, MapPin, Smartphone, Wallet } from 'lucide-react'
+import { CheckCircle2, ChevronRight, FileDown, Heart, History, Loader2, LogOut, MapPin, Smartphone, Wallet } from 'lucide-react'
 import { useAuth } from '../store/authStore'
 import { useTheme } from '../store/themeStore'
 import { useUI } from '../store/uiStore'
@@ -9,8 +9,8 @@ import { exportTransactionsCsv } from '../lib/export'
 import { formatRupiah } from '../lib/format'
 import { getPosition } from '../lib/location'
 import { promptInstall, useInstall } from '../lib/pwa'
-import { APP_VERSION } from '../lib/config'
 import { GenericInstallSheet, IosInstallSheet } from '../components/InstallPrompt'
+import SupportSheet from '../components/SupportSheet'
 
 const themes = [
   { value: 'light', label: 'Terang' },
@@ -22,7 +22,7 @@ function Section({ title, children }) {
   return (
     <section className="mt-6">
       <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted">{title}</h2>
-      <div className="divide-y divide-line overflow-hidden rounded-3xl bg-surface">{children}</div>
+      <div className="divide-y divide-line overflow-hidden rounded-3xl glass">{children}</div>
     </section>
   )
 }
@@ -76,6 +76,7 @@ export default function ProfilePage() {
   const [locBusy, setLocBusy] = useState(false)
   const [help, setHelp] = useState(null) // 'ios' | 'generic'
   const [confirmLogout, setConfirmLogout] = useState(false)
+  const [support, setSupport] = useState(false)
 
   const total = accounts.reduce((s, a) => s + (a.balance ?? 0), 0)
 
@@ -118,10 +119,10 @@ export default function ProfilePage() {
 
   return (
     <div className="lg:max-w-2xl">
-      <h1 className="text-[28px] font-semibold lg:text-3xl">Profil</h1>
+      <h1 className="display-title text-[40px] lg:text-[48px]">Profil<span className="text-brand">.</span></h1>
 
       {/* Kartu akun */}
-      <div className="mt-6 overflow-hidden rounded-3xl bg-surface">
+      <div className="mt-6 overflow-hidden rounded-3xl glass">
         <div className="flex items-center gap-4 p-5">
           {user?.photoURL ? (
             <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="size-16 shrink-0 rounded-full" />
@@ -191,8 +192,8 @@ export default function ProfilePage() {
         />
       </Section>
 
-      <Section title="Tentang">
-        <Row icon={Info} label="Lumify Finance" hint={`Versi ${APP_VERSION} · Data tiap akun tersimpan terpisah`} />
+      <Section title="Dukungan">
+        <Row icon={Heart} label="Support Developer" hint="Traktir kopi lewat QRIS" onClick={() => setSupport(true)} tone="text-brand" />
       </Section>
 
       <div className="mt-6">
@@ -217,6 +218,7 @@ export default function ProfilePage() {
 
       <IosInstallSheet open={help === 'ios'} onClose={() => setHelp(null)} />
       <GenericInstallSheet open={help === 'generic'} onClose={() => setHelp(null)} />
+      <SupportSheet open={support} onClose={() => setSupport(false)} />
     </div>
   )
 }

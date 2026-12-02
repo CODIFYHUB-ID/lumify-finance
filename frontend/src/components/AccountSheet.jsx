@@ -77,12 +77,12 @@ export default function AccountSheet() {
     >
       <form onSubmit={submit} className="space-y-5">
         <div className="mx-auto max-w-[20rem] px-2 pb-2 pt-1">
-          <BankCard account={{ ...form, balance: previewBalance }} />
+          <BankCard account={{ ...form, balance: previewBalance }} reveal />
         </div>
 
         <div>
           <Label hint={cardDesigns.find((d) => d.id === form.design)?.name}>Desain kartu</Label>
-          <div className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]">
+          <div className="-mx-5 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-5 pb-3 pt-1 [scrollbar-width:none]">
             {cardDesigns.map((d) => (
               <div key={d.id} className="relative w-[5.5rem] shrink-0 snap-start">
                 <BankCard size="sm" design={d.id} account={{ bank: d.name }} animated={false} onClick={() => set('design')(d.id)} glow={form.design === d.id} />

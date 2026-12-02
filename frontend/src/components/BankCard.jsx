@@ -1,6 +1,7 @@
 import { Wifi } from 'lucide-react'
 import { getDesign } from '../lib/cardDesigns'
 import { formatRupiah } from '../lib/format'
+import { Balance } from './Money'
 
 function Chip() {
   return (
@@ -16,7 +17,7 @@ function Chip() {
  * Kartu m-banking dengan efek glow + kilau.
  * size: 'md' (default, penuh) | 'sm' (thumbnail pemilih desain)
  */
-export default function BankCard({ account, design, size = 'md', glow = true, animated = true, className = '', onClick }) {
+export default function BankCard({ account, design, size = 'md', glow = true, animated = true, reveal = false, className = '', onClick }) {
   const d = getDesign(design ?? account?.design)
   const sm = size === 'sm'
 
@@ -78,8 +79,8 @@ export default function BankCard({ account, design, size = 'md', glow = true, an
 
           <div className="absolute inset-x-5 bottom-5 pr-[4.5rem]">
             <div className="text-[11px] leading-4 opacity-75">Saldo</div>
-            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-semibold leading-8 tabular-nums sm:text-[26px]">
-              {formatRupiah(account?.balance ?? 0)}
+            <div className="overflow-hidden text-ellipsis whitespace-nowrap font-display text-[26px] font-extrabold leading-8 tabular-nums tracking-tight">
+              {reveal ? formatRupiah(account?.balance ?? 0) : <Balance value={account?.balance ?? 0} />}
             </div>
           </div>
           <div className="absolute bottom-5 right-5 text-sm leading-8 tabular-nums opacity-85">•••• {account?.last4 || '0000'}</div>

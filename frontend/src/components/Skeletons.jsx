@@ -8,7 +8,7 @@ export function Sk({ className = '', flat = false }) {
 /** Kartu rekening: nama bank, chip, saldo, 4 digit. */
 export function CardSkeleton({ className = '' }) {
   return (
-    <div className={`relative w-full overflow-hidden rounded-[24px] bg-surface ${className}`} role="status" aria-label="Memuat rekening">
+    <div className={`relative w-full overflow-hidden rounded-[24px] glass ${className}`} role="status" aria-label="Memuat rekening">
       <div className="block w-full" style={{ paddingBottom: '63.05%' }} />
       <div className="absolute inset-0 flex flex-col justify-between p-5">
         <div className="flex items-start justify-between">
@@ -88,7 +88,7 @@ export function SummarySkeleton() {
           </div>
         ))}
       </div>
-      <div className="rounded-3xl bg-surface p-5">
+      <div className="rounded-3xl glass p-5">
         <Sk className="h-3 w-28 rounded-full" />
         <div className="mt-4 grid grid-cols-2 gap-3">
           <Sk className="h-16 rounded-2xl" />
@@ -102,7 +102,7 @@ export function SummarySkeleton() {
 /** Satu kelompok transaksi per hari (halaman Riwayat). */
 export function DayGroupSkeleton({ rows = 3 }) {
   return (
-    <section className="rounded-3xl bg-surface p-5" role="status" aria-label="Memuat riwayat">
+    <section className="rounded-3xl glass p-5" role="status" aria-label="Memuat riwayat">
       <div className="mb-3 flex items-center justify-between">
         <Sk className="h-3.5 w-24 rounded-full" />
         <Sk className="h-3 w-20 rounded-full" />
@@ -137,27 +137,39 @@ export function AppSkeleton() {
         <Sk className="h-16 rounded-2xl" />
       </aside>
 
-      <main className="mx-auto max-w-md px-5 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] md:max-w-2xl md:px-8 lg:ml-64 lg:max-w-none lg:px-10 lg:pt-8">
+      <main className="mx-auto max-w-md px-5 pb-32 pt-[max(1.25rem,env(safe-area-inset-top))] md:max-w-2xl md:px-8 lg:ml-64 lg:max-w-none lg:px-10 lg:pt-8">
         <div className="mx-auto min-w-0 lg:max-w-5xl">
-          <div className="flex items-center justify-between lg:hidden">
-            <Sk className="size-11 rounded-full" flat />
-            <div className="flex gap-2">
-              <Sk className="size-11 rounded-full" flat />
-              <Sk className="size-11 rounded-full" flat />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-7 lg:max-w-2xl xl:max-w-none xl:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] xl:items-start xl:gap-6">
+            <div className="space-y-7">
+              {/* panel oranye */}
+              <div className="hero-panel -mx-5 -mt-[max(1.25rem,env(safe-area-inset-top))] rounded-b-[36px] px-5 pb-7 pt-[calc(env(safe-area-inset-top)+1rem)] opacity-90 md:-mx-8 md:px-8 lg:m-0 lg:rounded-[36px] lg:p-6">
+                <div className="flex items-center gap-3">
+                  <Sk className="size-11 rounded-full !bg-white/30" />
+                  <div className="space-y-2">
+                    <Sk className="h-3.5 w-28 rounded-full !bg-white/35" />
+                    <Sk className="h-3 w-40 rounded-full !bg-white/25" />
+                  </div>
+                </div>
+                <div className="mt-5 space-y-3 rounded-[28px] bg-white/20 p-5">
+                  <Sk className="h-3 w-36 rounded-full !bg-white/35" />
+                  <Sk className="h-10 w-52 rounded-xl !bg-white/35" />
+                  <Sk className="h-5 w-40 rounded-full !bg-white/25" />
+                </div>
+                <div className="mt-5 grid grid-cols-4 gap-2">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div key={i} className="flex flex-col items-center gap-2">
+                      <Sk className="size-[54px] rounded-[18px] !bg-black/25" />
+                      <Sk className="h-2.5 w-10 rounded-full !bg-white/30" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <Sk className="mb-3 h-4 w-20 rounded-full" flat />
+                <CardSkeleton className="w-[84%]" />
+              </div>
             </div>
-          </div>
-
-          <div className="mt-6 space-y-2 lg:mt-0">
-            <Sk className="h-8 w-48 rounded-full" flat />
-            <Sk className="h-3 w-40 rounded-full" flat />
-          </div>
-
-          <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-6">
-            <div className="space-y-5">
-              <WalletSkeleton />
-              <SummarySkeleton />
-            </div>
-            <section className="rounded-3xl bg-surface p-5">
+            <section className="rounded-[28px] glass p-5">
               <div className="flex items-center justify-between">
                 <Sk className="h-5 w-40 rounded-full" />
                 <Sk className="h-3 w-16 rounded-full" />
@@ -169,14 +181,23 @@ export function AppSkeleton() {
       </main>
 
       {/* navigasi bawah (mobile) */}
-      <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 items-center gap-2 lg:hidden">
-        <div className="flex items-center gap-1.5 rounded-full bg-inverse/90 p-2">
-          <Sk className="h-11 w-24 rounded-full !bg-white/25" />
-          {[0, 1, 2].map((i) => (
-            <Sk key={i} className="size-11 rounded-full !bg-white/10" />
-          ))}
+      <div className="fixed inset-x-0 bottom-0 rounded-t-[30px] bg-brand pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="mx-auto grid max-w-md grid-cols-5 items-start px-2 pt-2.5">
+          {[0, 1, 2, 3, 4].map((i) =>
+            i === 2 ? (
+              <div key={i} className="flex justify-center">
+                <span className="-mt-9 rounded-full bg-brand p-1.5">
+                  <Sk className="size-[60px] rounded-full !bg-black/70" />
+                </span>
+              </div>
+            ) : (
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <Sk className="h-8 w-12 rounded-full !bg-white/30" />
+                <Sk className="h-2.5 w-10 rounded-full !bg-white/30" />
+              </div>
+            ),
+          )}
         </div>
-        <Sk className="size-[60px] rounded-full !bg-brand/60" />
       </div>
     </div>
   )

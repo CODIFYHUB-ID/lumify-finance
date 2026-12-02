@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { Mic, ScanLine, MapPin, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useAuth } from '../store/authStore'
 import ThemeToggle from '../components/ThemeToggle'
 
@@ -15,35 +15,22 @@ function GoogleIcon() {
   )
 }
 
-const features = [
-  { icon: Mic, label: 'Catat pakai suara' },
-  { icon: ScanLine, label: 'Scan struk otomatis' },
-  { icon: MapPin, label: 'Lokasi tiap transaksi' },
-]
-
-function CardStack() {
+/** Ilustrasi: tiga kartu melayang + koin, gaya dompet digital. */
+function FloatingCards() {
+  const coin = 'grid place-items-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFB37A,#FF5500_60%,#C23A00)] font-display font-black text-white shadow-[0_10px_24px_-8px_rgba(255,85,0,.8)]'
   return (
-    <div className="relative mx-auto h-56 w-full max-w-xs lg:h-64 lg:max-w-sm">
-      <div className="absolute inset-x-0 top-0 h-40 rounded-[28px] bg-[#FFC94D] p-5 lg:h-48">
-        <div className="flex justify-between text-sm font-medium text-black/80">
-          <span>BCA</span>
-          <span>•••• 7216</span>
-        </div>
+    <div className="relative mx-auto h-64 w-72" aria-hidden="true">
+      <div className="anim-float absolute left-6 top-20 h-36 w-56 -rotate-[18deg] rounded-[22px] bg-[#36454F] shadow-2xl ring-1 ring-white/10" />
+      <div className="anim-float-2 absolute left-10 top-12 h-36 w-56 -rotate-[8deg] rounded-[22px] bg-[linear-gradient(135deg,#FFFFFF,#FFD9C2)] shadow-2xl" />
+      <div className="anim-float absolute left-12 top-4 h-36 w-56 rotate-[4deg] overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#FF8A3D,#FF5500_55%,#F04000)] p-4 text-white shadow-[0_24px_50px_-16px_rgba(255,85,0,.8)]">
+        <span className="block h-6 w-8 rounded-md bg-[linear-gradient(135deg,#F6E27A,#C9A227)]" />
+        <span className="mt-8 block h-2 w-28 rounded-full bg-white/50" />
+        <span className="mt-2 block h-2 w-16 rounded-full bg-white/35" />
       </div>
-      <div className="absolute inset-x-0 top-9 h-44 rounded-[28px] bg-[#0A0A0A] p-5 text-white ring-1 ring-white/10 lg:top-10 lg:h-52">
-        <div className="flex justify-between text-sm text-white/70">
-          <span>Mandiri</span>
-          <span>•••• 4364</span>
-        </div>
-      </div>
-      <div className="absolute inset-x-0 top-[4.5rem] h-44 rounded-[28px] bg-brand p-5 text-white shadow-lg shadow-brand/30 lg:top-20 lg:h-52">
-        <div className="flex justify-between text-sm text-white/80">
-          <span>Saldo</span>
-          <span>•••• 1208</span>
-        </div>
-        <p className="mt-5 text-3xl font-semibold tabular-nums lg:mt-8 lg:text-4xl">Rp 3.922.400</p>
-        <p className="mt-6 text-xs text-white/80 lg:mt-9">Lumify Finance</p>
-      </div>
+      <span className={`anim-float-2 absolute -left-1 top-2 size-11 text-sm ${coin}`}>Rp</span>
+      <span className={`anim-float absolute right-0 top-0 size-9 text-xs ${coin}`}>Rp</span>
+      <span className={`anim-float-2 absolute -right-2 top-40 size-12 text-sm ${coin}`}>Rp</span>
+      <span className={`anim-float absolute bottom-2 left-4 size-8 text-[10px] ${coin}`}>Rp</span>
     </div>
   )
 }
@@ -61,64 +48,50 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-6 lg:p-6">
-      {/* Kiri (desktop): panel brand. Mobile: bagian atas halaman */}
-      <div className="flex flex-1 flex-col lg:rounded-[32px] lg:bg-surface lg:p-12">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-10 rounded-xl" />
-            <span className="text-lg font-semibold">
-              Lumify <span className="text-brand">Finance</span>
-            </span>
-          </div>
-          <ThemeToggle className="lg:absolute lg:right-10 lg:top-10 lg:bg-surface" />
-        </header>
-
-        <section className="mt-10 flex-1 lg:flex lg:flex-col lg:justify-center">
-          <CardStack />
-
-          <h1 className="mt-10 text-[28px] font-semibold leading-tight lg:text-4xl xl:text-[44px]">
-            Atur keuangan tiap <span className="text-brand">m&#8209;banking</span> dalam satu tempat
-          </h1>
-          <p className="mt-3 text-sm text-muted lg:max-w-lg lg:text-base">
-            Catat pemasukan dan pengeluaran dengan suara atau foto struk, lengkap dengan lokasi dan kategori otomatis.
-          </p>
-
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {features.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-xs font-medium lg:bg-surface-2 lg:text-sm">
-                <Icon size={16} strokeWidth={1.75} className="text-brand" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {/* Kanan (desktop): kartu login di tengah. Mobile: tombol di bawah */}
-      <div className="mt-8 lg:mt-0 lg:grid lg:place-items-center">
-        <div className="w-full lg:max-w-sm">
-          <div className="hidden lg:mb-8 lg:block">
-            <h2 className="text-3xl font-semibold">Selamat datang</h2>
-            <p className="mt-2 text-sm text-muted">Masuk untuk mulai mengelola keuanganmu.</p>
-          </div>
-          {error && (
-            <p role="alert" className="mb-3 rounded-2xl bg-expense/10 px-4 py-3 text-center text-sm text-expense">
-              {error}
-            </p>
-          )}
-          <button
-            onClick={handleLogin}
-            disabled={busy || loading}
-            className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-inverse text-[15px] font-medium text-inverse-ink transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60"
-          >
-            {busy ? <Loader2 size={20} className="animate-spin" /> : <GoogleIcon />}
-            {busy ? 'Menghubungkan…' : 'Masuk dengan Google'}
-          </button>
-          <p className="mt-4 text-center text-xs text-muted">
-            Dengan masuk, data keuanganmu tersimpan terpisah dan hanya bisa diakses akunmu.
-          </p>
+    <div className="relative mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <img src="/favicon.svg" alt="" className="size-9 rounded-xl" />
+          <span className="font-display text-[17px] font-black tracking-tight">
+            LUMIFY <span className="text-brand">FINANCE</span>
+          </span>
         </div>
+        <ThemeToggle />
+      </header>
+
+      <main className="flex flex-1 flex-col items-center justify-center text-center">
+        <FloatingCards />
+        <h1 className="display-title mt-8 text-[42px]">
+          Atur uang
+          <br />
+          tiap m&#8209;banking
+          <br />
+          <span className="text-brand">di satu app.</span>
+        </h1>
+        <p className="mt-4 text-sm text-muted">Gratis · catat pakai suara & foto struk</p>
+      </main>
+
+      <div className="space-y-3">
+        {error && (
+          <p role="alert" className="rounded-2xl bg-expense/10 px-4 py-3 text-center text-sm text-expense">
+            {error}
+          </p>
+        )}
+        <button
+          onClick={handleLogin}
+          disabled={busy || loading}
+          className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-[15px] font-bold uppercase tracking-wide text-white shadow-[0_16px_32px_-12px_rgba(255,85,0,.85)] transition hover:bg-brand-hover active:scale-[0.97] disabled:opacity-60"
+        >
+          {busy ? (
+            <Loader2 size={20} className="animate-spin" />
+          ) : (
+            <span className="grid size-8 place-items-center rounded-full bg-white">
+              <GoogleIcon />
+            </span>
+          )}
+          {busy ? 'Menghubungkan…' : 'Masuk dengan Google'}
+        </button>
+        <p className="text-center text-[11px] text-muted">Data keuanganmu hanya bisa diakses akunmu sendiri.</p>
       </div>
     </div>
   )

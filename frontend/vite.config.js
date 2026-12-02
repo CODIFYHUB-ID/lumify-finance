@@ -24,7 +24,7 @@ export default defineConfig({
         orientation: 'portrait',
         categories: ['finance', 'productivity'],
         background_color: '#0A0A0A',
-        theme_color: '#FF6A00',
+        theme_color: '#FF5500',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -52,6 +52,7 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
-    proxy: { '/api': 'http://localhost:4000' },
+    // Port 4100: port 4000 sering dipakai proyek lain di laptop ini. Ubah lewat VITE_API_PROXY bila perlu.
+    proxy: { '/api': process.env.VITE_API_PROXY || 'http://127.0.0.1:4100' },
   },
 })

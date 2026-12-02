@@ -7,6 +7,7 @@ import { useAccounts, useTransactions } from '../hooks/useData'
 import { Chip, Segmented } from '../components/ui/Field'
 import { DayGroupSkeleton } from '../components/Skeletons'
 import TransactionItem from '../components/TransactionItem'
+import { AccountBars, CashflowPie, CategoryDonut, WeeklyBars } from '../components/Charts'
 import { getCategory } from '../lib/categories'
 import { getDesign } from '../lib/cardDesigns'
 import { formatRupiah } from '../lib/format'
@@ -76,13 +77,13 @@ export default function HistoryPage() {
 
   return (
     <div>
-      <h1 className="text-[28px] font-semibold lg:text-3xl">Riwayat</h1>
+      <h1 className="display-title text-[40px] lg:text-[48px]">Riwayat<span className="text-brand">.</span></h1>
       <p className="mt-1 text-xs text-muted lg:text-sm">Lacak semua transaksi, kapan dan di mana.</p>
 
       {/* minmax(0,1fr): kolom boleh menyusut agar chip yang bisa digeser & teks panjang tidak melebarkan halaman */}
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start">
         {/* Filter */}
-        <div className="min-w-0 space-y-4 lg:sticky lg:top-8 lg:rounded-3xl lg:bg-surface lg:p-5">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-8 lg:rounded-3xl lg:glass lg:p-5">
           <label className="flex h-12 items-center gap-2 rounded-2xl bg-surface px-4 focus-within:ring-2 focus-within:ring-brand lg:bg-surface-2">
             <Search size={18} className="text-muted" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari catatan, kategori, lokasi…" className="w-full bg-transparent text-sm outline-none" />
@@ -98,7 +99,7 @@ export default function HistoryPage() {
             ]}
           />
 
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
+          <div className="flex flex-wrap gap-2">
             <Chip active={accountFilter === 'all'} onClick={() => setAccount('all')}>
               Semua rekening
             </Chip>
@@ -110,7 +111,7 @@ export default function HistoryPage() {
             ))}
           </div>
 
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
+          <div className="flex flex-wrap gap-2">
             {periods.map((p) => (
               <Chip key={p.value} active={period === p.value} onClick={() => setPeriod(p.value)}>
                 {p.label}
@@ -133,18 +134,32 @@ export default function HistoryPage() {
           </div>
         </div>
 
-        {/* Daftar */}
+        {/* Grafik + daftar */}
         <div className="min-w-0 space-y-4">
+          {!isLoading && transactions.length > 0 && (
+            <div className="grid gap-4 xl:grid-cols-2">
+              <div className="xl:col-span-2">
+                <WeeklyBars transactions={filtered} />
+              </div>
+              <CategoryDonut transactions={filtered} />
+              <CashflowPie transactions={filtered} />
+              {accountFilter === 'all' && accounts.length > 1 && (
+                <div className="xl:col-span-2">
+                  <AccountBars accounts={accounts} />
+                </div>
+              )}
+            </div>
+          )}
           {isLoading && [3, 2].map((rows, i) => <DayGroupSkeleton key={i} rows={rows} />)}
           {!isLoading && !groups.length && (
-            <div className="rounded-3xl bg-surface p-10 text-center text-sm text-muted">
+            <div className="rounded-3xl glass p-10 text-center text-sm text-muted">
               {transactions.length ? 'Tidak ada transaksi yang cocok dengan filter.' : 'Belum ada transaksi.'}
             </div>
           )}
           {groups.map(([key, items]) => {
             const net = items.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0)
             return (
-              <section key={key} className="rounded-3xl bg-surface p-5">
+              <section key={key} className="rounded-3xl glass p-5">
                 <div className="mb-2 flex items-center justify-between text-xs">
                   <h2 className="font-semibold">{dayLabel(new Date(key + 'T00:00'))}</h2>
                   <span className={`tabular-nums ${net >= 0 ? 'text-income' : 'text-muted'}`}>

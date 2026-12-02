@@ -15,7 +15,7 @@ export default function TransactionItem({ tx, account, showDate = true }) {
   return (
     <li>
       <button onClick={() => openDetail(tx)} className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-2xl px-2 py-1.5 text-left transition hover:bg-surface-2">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-2">
+        <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${income ? 'bg-income/12 text-income' : 'bg-tile text-ink'}`}>
           <Icon size={20} strokeWidth={1.75} />
         </span>
         <span className="min-w-0 flex-1">

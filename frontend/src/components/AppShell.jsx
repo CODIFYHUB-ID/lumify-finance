@@ -70,58 +70,67 @@ function Sidebar() {
 
 // Tombol utama: suara (bila AI aktif) atau catat manual
 // className wajib menyertakan display (mis. "grid" atau "hidden lg:grid")
-function MicButton({ className = 'grid' }) {
+function MicButton({ className = 'grid', dark = false }) {
   const openVoiceSheet = useUI((s) => s.openVoiceSheet)
   const openTxSheet = useUI((s) => s.openTxSheet)
   return (
     <button
       onClick={AI_ENABLED ? openVoiceSheet : () => openTxSheet()}
       aria-label={AI_ENABLED ? 'Catat dengan suara' : 'Catat transaksi'}
-      className={`size-[60px] shrink-0 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/40 transition hover:bg-brand-hover active:scale-95 ${className}`}
+      className={`size-[60px] shrink-0 place-items-center rounded-full transition active:scale-95 ${
+        dark
+          ? 'hero-btn shadow-[0_14px_30px_-10px_rgba(38,50,58,.8)]'
+          : 'bg-brand text-white shadow-[0_12px_28px_-8px_rgba(255,85,0,.85)] ring-4 ring-brand/15 hover:bg-brand-hover'
+      } ${className}`}
     >
       {AI_ENABLED ? <Mic size={24} strokeWidth={1.75} /> : <Plus size={26} strokeWidth={2} />}
     </button>
   )
 }
 
-function BottomNav() {
+function NavItem({ to, label, icon: Icon, end }) {
   return (
-    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 lg:hidden">
+    <NavLink to={to} end={end} className="group flex flex-col items-center gap-1 pt-2.5 text-[11px] font-medium">
+      {({ isActive }) => (
+        <>
+          <span className={`grid h-8 w-12 place-items-center rounded-full transition ${isActive ? 'hero-btn' : 'text-hero-ink/70 group-hover:text-hero-ink'}`}>
+            <Icon size={21} strokeWidth={isActive ? 2.1 : 1.8} />
+          </span>
+          <span className={isActive ? 'font-semibold text-hero-ink' : 'text-hero-ink/70'}>{label}</span>
+        </>
+      )}
+    </NavLink>
+  )
+}
+
+/** Navigasi bawah (HP): 4 menu + tombol utama menonjol di tengah. */
+function BottomNav() {
+  const [a, b, c, d] = nav
+  return (
     <nav
       aria-label="Navigasi utama"
-      className="flex items-center gap-1.5 rounded-full bg-inverse p-2 shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-20 rounded-t-[30px] bg-brand text-hero-ink pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-14px_40px_-14px_rgba(255,85,0,.75)] lg:hidden"
     >
-      {nav.map(({ to, label, icon: Icon, end }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={end}
-          aria-label={label}
-          className={({ isActive }) =>
-            `flex h-11 items-center justify-center gap-2 rounded-full text-[13px] font-medium transition-all ${
-              isActive ? 'bg-white px-4 text-black' : 'w-11 bg-white/10 text-white'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <Icon size={20} strokeWidth={1.75} />
-              {isActive && label}
-            </>
-          )}
-        </NavLink>
-      ))}
+      <div className="mx-auto grid max-w-md grid-cols-5 items-start px-2">
+        <NavItem {...a} />
+        <NavItem {...b} />
+        <div className="flex justify-center">
+          <span className="-mt-7 rounded-full bg-brand p-1.5">
+            <MicButton dark />
+          </span>
+        </div>
+        <NavItem {...c} />
+        <NavItem {...d} />
+      </div>
     </nav>
-    <MicButton />
-    </div>
   )
 }
 
 export default function AppShell() {
   return (
-    <div className="min-h-dvh">
+    <div className="app-glow min-h-dvh">
       <Sidebar />
-      <main className="mx-auto max-w-md px-5 md:max-w-2xl md:px-8 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] lg:ml-64 lg:max-w-none lg:px-10 lg:pb-10 lg:pt-8">
+      <main className="mx-auto max-w-md px-5 md:max-w-2xl md:px-8 pb-32 pt-[max(1.25rem,env(safe-area-inset-top))] lg:ml-64 lg:max-w-none lg:px-10 lg:pb-10 lg:pt-8">
         <div className="mx-auto min-w-0 lg:max-w-5xl">
           <Outlet />
         </div>
